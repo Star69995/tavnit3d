@@ -1,6 +1,0 @@
-{"objects": [
- {"id": "guide", "name": "Kapa 45 guide", "shape": "box", "width": 25, "depth": 120, "height": 25, "position": [12.5, 0, 0], "color": "#f2a33a", "material": "matte"},
- {"id": "slope", "name": "45 slope", "shape": "wedge", "width": 25, "depth": 120, "height": 25, "position": [37.5, 0, 0], "color": "#f2a33a", "material": "matte"},
- {"id": "groove", "name": "Finger groove", "shape": "cylinder", "diameter": 16, "height": 120, "position": [12.5, 60, 30], "rotation": [90, 0, 0]}],
- "combine": [{"op": "join", "target": "guide", "tool": "slope"},
-             {"op": "subtract", "target": "guide", "tool": "groove"}]}
