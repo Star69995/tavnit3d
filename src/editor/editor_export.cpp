@@ -180,7 +180,7 @@ void Editor::on_export_solid_model(const ActionConnection &conn)
                 export_all_step(doc_info, path);
             }
             else if (action == ActionID::EXPORT_ALL_SOLID_MODELS_STL) {
-                export_bodies_stl(doc_info.get_document(), path);
+                export_bodies_stl(doc_info.get_document(), path, [this](const UUID &b) { return body_is_shown(b); });
             }
             else if (action == ActionID::EXPORT_ALL_GLTF) {
                 export_gltf_now(path);

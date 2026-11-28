@@ -33,7 +33,7 @@ Toolchain: MSYS2 at `C:\msys64`, UCRT64 environment, packages as in
 ## Visual checks
 
 - Preferred: `tools/ui.sh script.txt` - in-app UI automation (also commands for
-  stickers, import, export-gltf, save, recipe, describe, find, handles,
+  stickers, import, export-gltf, export-stl, save, recipe, describe, find, handles,
   groups, render-window, zoom, close, panel-scroll, crash, check-solids, layout - see the top of editor_automation.cpp)
   (`src/editor/editor_automation.cpp`, enabled by `DUNE3D_AUTOMATION`):
   actions by catalog name, pointer on the 3D view, buttons/fields by label,
