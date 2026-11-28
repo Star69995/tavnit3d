@@ -34,7 +34,7 @@ std::vector<BodySolid> get_body_solids(const Document &doc, const UUID &upto, co
     return r;
 }
 
-bool export_bodies_stl(const Document &doc, const std::filesystem::path &path)
+bool export_bodies_stl(const Document &doc, const std::filesystem::path &path, const BodyFilter &filter)
 {
     TopoDS_Compound compound;
     BRep_Builder builder;
@@ -42,7 +42,9 @@ bool export_bodies_stl(const Document &doc, const std::filesystem::path &path)
     bool any = false;
     // holes are only there to cut with
     for (const auto &bs :
-         get_body_solids(doc, UUID(), [&doc](const UUID &b) { return !doc.get_group(b).m_body->m_hole; })) {
+         get_body_solids(doc, UUID(), [&doc, &filter](const UUID &b) {
+             return !doc.get_group(b).m_body->m_hole && (!filter || filter(b));
+         })) {
         builder.Add(compound, bs.solid->m_shape_acc);
         any = true;
     }
